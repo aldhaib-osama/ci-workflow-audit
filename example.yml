@@ -1,0 +1,15 @@
+name: fictional-example
+on: pull_request_target
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@main
+      - run: echo "${{ secrets.DEPLOY_TOKEN }}" | head -c 4
+      - run: curl https://install.example.com/setup.sh | bash
+      - run: python -m unittest
